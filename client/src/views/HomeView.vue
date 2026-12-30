@@ -1,0 +1,514 @@
+<script setup>
+import BrandLogo from '../components/BrandLogo.vue'
+import TestimonialCarousel from '../components/TestimonialCarousel.vue'
+import { onMounted, ref } from 'vue'
+import { useSiteStore } from '../stores/site'
+import { useAuthStore } from '../stores/auth'
+const auth = useAuthStore()
+const showSampleLesson = ref(false)
+const site = useSiteStore()
+onMounted(() => site.load())
+</script>
+
+<template>
+  <div id="page-landing" class="page active">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero__bg-pattern"></div>
+      <div class="hero__content">
+        <div class="hero__eyebrow">
+          <span class="hero__flag" role="img" aria-label="Bandera del Reino Unido">🇬🇧</span>
+          <span>Academia Premium · Fundada en Londres</span>
+        </div>
+        <h1 class="hero__title">
+          Llevá el inglés<br /><em>al siguiente nivel</em>
+        </h1>
+        <p class="hero__subtitle">
+          La única academia hispanohablante especializada en inglés británico auténtico — Received
+          Pronunciation, cultura de la BBC. Tutores nativos y mucho más.
+        </p>
+        <div class="hero__actions">
+          <RouterLink :to="auth.isLoggedIn ? { name: 'dashboard' } : { name: 'register' }" class="btn btn--primary btn--large">
+            Explorar el Campus →
+          </RouterLink>
+          <button type="button" class="btn btn--outline btn--large" @click="showSampleLesson = true">
+            Ver una Lección de Muestra
+          </button>
+        </div>
+        <div class="hero__stats">
+          <div class="hero__stat">
+            <span class="hero__stat-number">4,200+</span>
+            <span class="hero__stat-label">Estudiantes activos</span>
+          </div>
+          <div class="hero__stat-divider"></div>
+          <div class="hero__stat">
+            <span class="hero__stat-number">98%</span>
+            <span class="hero__stat-label">Tasa de satisfacción</span>
+          </div>
+          <div class="hero__stat-divider"></div>
+          <div class="hero__stat">
+            <span class="hero__stat-number">32</span>
+            <span class="hero__stat-label">Tutores nativos del RU</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <div class="hero__crest">
+          <div class="crest__outer">
+            <div class="crest__inner">
+              <BrandLogo />
+              <span class="crest__text">AUCTORITATE</span>
+              <span class="crest__text crest__text--bottom">BRITANNIAE</span>
+            </div>
+          </div>
+          <div class="crest__ribbon">Est. MMXV · London</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- METODOLOGÍA BRITÁNICA -->
+    <section class="section metodologia" id="metodologia">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__eyebrow">Nuestra Diferencia</span>
+          <h2 class="section__title">Metodología Británica</h2>
+          <p class="section__desc">
+            El inglés británico no es solo un acento. Es un sistema lingüístico completo con su propia
+            lógica, cultura y elegancia que abre puertas en el mundo académico y profesional global.
+          </p>
+        </div>
+
+        <div class="metod__grid">
+          <article class="metod__card metod__card--featured">
+            <div class="metod__icon" role="img" aria-label="Micrófono">🎙️</div>
+            <h3>Received Pronunciation</h3>
+            <p>
+              Aprende la pronunciación estándar del inglés de la BBC y las universidades de Oxford y
+              Cambridge — la variante más reconocida y respetada a nivel internacional.
+            </p>
+            <ul class="metod__list">
+              <li>Vocales largas y cortas del inglés RP</li>
+              <li>El "th" suave y la "r" no rótica</li>
+              <li>Entonación y ritmo del discurso formal</li>
+            </ul>
+          </article>
+          <article class="metod__card" id="holmes-wonder" aria-labelledby="holmes-wonder-title">
+            <div class="metod__icon" aria-hidden="true">📚</div>
+            <h3 id="holmes-wonder-title">Literatura y medios Holmes Wonder</h3>
+            <p>
+              Lecturas de Dickens, Austen y Orwell. Podcast originales de la BBC. Transcripciones del
+              Parlamento. El idioma vivo en sus mejores manifestaciones.
+            </p>
+          </article>
+          <article class="metod__card">
+            <div class="metod__icon" role="img" aria-label="Templo clásico">🏛️</div>
+            <h3>Contexto Cultural</h3>
+            <p>
+              El vocabulario, las expresiones idiomáticas y la etiqueta comunicativa que realmente se
+              usan en el Reino Unido — en el trabajo, la academia y la vida diaria.
+            </p>
+          </article>
+          <article class="metod__card">
+            <div class="metod__icon" role="img" aria-label="Balanza">⚖️</div>
+            <h3>RP vs. Americano</h3>
+            <p>
+              Aprenderás de forma sistemática las diferencias en ortografía (colour/color), vocabulario
+              (lift/elevator) y gramática — para comunicarte con precisión en cualquier contexto.
+            </p>
+          </article>
+          <article class="metod__card">
+            <div class="metod__icon" role="img" aria-label="Birrete de graduación">🎓</div>
+            <h3>Marcos MCER A1–C2</h3>
+            <p>
+              Contenido perfectamente alineado con el Marco Común Europeo de Referencia. Progresión
+              clara, objetivos medibles y certificación al completar cada nivel.
+            </p>
+          </article>
+          <article class="metod__card">
+            <div class="metod__icon" role="img" aria-label="Apretón de manos">🤝</div>
+            <h3>Tutoría Personal</h3>
+            <p>
+              Cada estudiante tiene acceso a sesiones 1 a 1 con tutores nativos del Reino Unido para
+              práctica conversacional, revisión de pronunciación y guía personalizada.
+            </p>
+          </article>
+        </div>
+
+        <!-- COMPARATIVA UK vs USA -->
+        <div class="compare">
+          <h3 class="compare__title">¿Inglés Británico o Americano?</h3>
+          <div class="compare__table">
+            <div class="compare__col compare__col--uk">
+              <div class="compare__label">
+                <span role="img" aria-label="Bandera de Reino Unido">🇬🇧</span> Inglés Británico (RP)
+              </div>
+              <div class="compare__row">colour · honour · favour</div>
+              <div class="compare__row">lift · flat · post</div>
+              <div class="compare__row">Have you eaten yet?</div>
+              <div class="compare__row">I've just arrived</div>
+              <div class="compare__row">at the weekend</div>
+            </div>
+            <div class="compare__vs" aria-hidden="true">VS</div>
+            <div class="compare__col compare__col--us">
+              <div class="compare__label">
+                <span role="img" aria-label="Bandera de Estados Unidos">🇺🇸</span> Inglés Americano
+              </div>
+              <div class="compare__row">color · honor · favor</div>
+              <div class="compare__row">elevator · apartment · mail</div>
+              <div class="compare__row">Did you eat yet?</div>
+              <div class="compare__row">I just arrived</div>
+              <div class="compare__row">on the weekend</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NIVELES MCER -->
+    <section class="section niveles" id="niveles">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__eyebrow">Estructura Académica</span>
+          <h2 class="section__title">Del A1 al C2</h2>
+          <p class="section__desc">
+            Seis niveles progresivos, cada uno con su propia identidad visual, objetivos MCER y
+            colección de Royal Badges.
+          </p>
+        </div>
+        <div class="niveles__track">
+          <div class="nivel__item" data-level="A1">
+            <div class="nivel__badge">A1</div>
+            <div class="nivel__info">
+              <h4>Beginner</h4>
+              <p>Primeras palabras, saludos y frases cotidianas con acento correcto desde el principio.</p>
+            </div>
+          </div>
+          <div class="nivel__connector"></div>
+          <div class="nivel__item" data-level="A2">
+            <div class="nivel__badge">A2</div>
+            <div class="nivel__info">
+              <h4>Elementary</h4>
+              <p>Conversaciones básicas, vocabulario de la vida diaria y cultura británica introductoria.</p>
+            </div>
+          </div>
+          <div class="nivel__connector"></div>
+          <div class="nivel__item" data-level="B1">
+            <div class="nivel__badge">B1</div>
+            <div class="nivel__info">
+              <h4>Intermediate</h4>
+              <p>Textos de la BBC, podcasts auténticos y comprensión de idioms británicos.</p>
+            </div>
+          </div>
+          <div class="nivel__connector"></div>
+          <div class="nivel__item" data-level="B2">
+            <div class="nivel__badge">B2</div>
+            <div class="nivel__info">
+              <h4>Upper-Intermediate</h4>
+              <p>Literatura clásica, debate de actualidad y pronunciación avanzada de RP.</p>
+            </div>
+          </div>
+          <div class="nivel__connector"></div>
+          <div class="nivel__item" data-level="C1">
+            <div class="nivel__badge">C1</div>
+            <div class="nivel__info">
+              <h4>Advanced</h4>
+              <p>Discurso profesional, escritura académica y preparación para IELTS/Cambridge.</p>
+            </div>
+          </div>
+          <div class="nivel__connector"></div>
+          <div class="nivel__item" data-level="C2">
+            <div class="nivel__badge nivel__badge--crown">C2 ♛</div>
+            <div class="nivel__info">
+              <h4>Mastery</h4>
+              <p>Dominio completo. Nativo funcional. Certificado con sello real de la academia.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TUTORES -->
+    <section class="section tutores" id="tutores">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__eyebrow">Nuestro Equipo</span>
+          <h2 class="section__title">Tutores nativos y mucho más</h2>
+          <p class="section__desc">
+            Cada tutor es nativo del RU, con formación pedagógica certificada y pasión por transmitir la
+            riqueza del inglés británico.
+          </p>
+        </div>
+        <div class="tutores__grid">
+          <article class="tutor__card">
+            <div class="tutor__avatar tutor__avatar--1">
+              <span class="tutor__initials">EH</span>
+            </div>
+            <div class="tutor__flag" role="img" aria-label="Bandera de Inglaterra">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+            <h3 class="tutor__name">Eleanor Hartley</h3>
+            <span class="tutor__origin">Oxford, England</span>
+            <p class="tutor__bio">
+              MA en Lingüística Aplicada, Universidad de Oxford. Especialista en Received Pronunciation
+              y preparación para Cambridge IELTS.
+            </p>
+            <div class="tutor__tags">
+              <span>RP Avanzado</span>
+              <span>IELTS</span>
+              <span>Literatura</span>
+            </div>
+          </article>
+          <article class="tutor__card">
+            <div class="tutor__avatar tutor__avatar--2">
+              <span class="tutor__initials">JM</span>
+            </div>
+            <div class="tutor__flag" role="img" aria-label="Bandera de Escocia">🏴󠁧󠁢󠁳󠁣󠁴󠁿</div>
+            <h3 class="tutor__name">James MacAllister</h3>
+            <span class="tutor__origin">Edinburgh, Scotland</span>
+            <p class="tutor__bio">
+              Licenciado en Literatura Inglesa por la Universidad de Edimburgo. 8 años de experiencia
+              enseñando en academias premium de Europa.
+            </p>
+            <div class="tutor__tags">
+              <span>Literatura</span>
+              <span>Business English</span>
+              <span>Debate</span>
+            </div>
+          </article>
+          <article class="tutor__card">
+            <div class="tutor__avatar tutor__avatar--3">
+              <span class="tutor__initials">SC</span>
+            </div>
+            <div class="tutor__flag" role="img" aria-label="Bandera de Gales">🏴󠁧󠁢󠁷󠁬󠁳󠁿</div>
+            <h3 class="tutor__name">Sophie Clarke</h3>
+            <span class="tutor__origin">Cardiff, Wales</span>
+            <p class="tutor__bio">
+              Certificada CELTA, ex-corresponsal de la BBC. Aporta el idioma vivo de los medios
+              británicos a sus clases con una pedagogía dinámica y creativa.
+            </p>
+            <div class="tutor__tags">
+              <span>BBC English</span>
+              <span>Conversación</span>
+              <span>Medios</span>
+            </div>
+          </article>
+          <article class="tutor__card">
+            <div class="tutor__avatar tutor__avatar--4">
+              <span class="tutor__initials">RB</span>
+            </div>
+            <div class="tutor__flag" role="img" aria-label="Bandera del Reino Unido">🇬🇧</div>
+            <h3 class="tutor__name">Richard Bennett</h3>
+            <span class="tutor__origin">London, England</span>
+            <p class="tutor__bio">
+              Doctorado en Fonética por la Universidad de Londres. Investigador de RP y autor de "The
+              Sound of Britain", libro de referencia en pronunciación.
+            </p>
+            <div class="tutor__tags">
+              <span>Fonética</span>
+              <span>Académico</span>
+              <span>C1/C2</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROYAL BADGES PREVIEW -->
+    <section class="section badges-preview">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__eyebrow">Sistema de Logros</span>
+          <h2 class="section__title">Royal Badges</h2>
+          <p class="section__desc">
+            Próximamente: insignias al completar niveles, racha de práctica y hitos especiales de
+            pronunciación y cultura.
+          </p>
+        </div>
+        <div class="badges__showcase">
+          <div class="badge__item" data-tooltip="Completar el nivel A1">
+            <div class="badge__medal badge__medal--bronze">
+              <span class="badge__icon" role="img" aria-label="Brote verde">🌱</span>
+            </div>
+            <span class="badge__name">The Newcomer</span>
+            <span class="badge__level">A1 Complete</span>
+          </div>
+          <div class="badge__item" data-tooltip="Primera sesión con tutor nativo">
+            <div class="badge__medal badge__medal--silver">
+              <span class="badge__icon" role="img" aria-label="Micrófono">🎙️</span>
+            </div>
+            <span class="badge__name">The Orator</span>
+            <span class="badge__level">First Tutor Session</span>
+          </div>
+          <div class="badge__item badge__item--featured" data-tooltip="Completar los 6 niveles MCER">
+            <div class="badge__medal badge__medal--gold">
+              <span class="badge__icon" aria-hidden="true">♛</span>
+            </div>
+            <span class="badge__name">The Royal Scholar</span>
+            <span class="badge__level">C2 Mastery</span>
+          </div>
+          <div class="badge__item" data-tooltip="7 días de práctica consecutivos">
+            <div class="badge__medal badge__medal--silver">
+              <span class="badge__icon" role="img" aria-label="Fuego">🔥</span>
+            </div>
+            <span class="badge__name">The Devoted</span>
+            <span class="badge__level">7-Day Streak</span>
+          </div>
+          <div class="badge__item" data-tooltip="Pronunciación perfecta en 10 ejercicios">
+            <div class="badge__medal badge__medal--bronze">
+              <span class="badge__icon" role="img" aria-label="Cabeza hablando">🗣️</span>
+            </div>
+            <span class="badge__name">The Speaker</span>
+            <span class="badge__level">RP Mastery</span>
+          </div>
+          <div class="badge__item" data-tooltip="Completar todos los British Culture Tips">
+            <div class="badge__medal badge__medal--gold">
+              <span class="badge__icon" role="img" aria-label="Templo clásico">🏛️</span>
+            </div>
+            <span class="badge__name">The Culturist</span>
+            <span class="badge__level">All Culture Tips</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="section testimonios" id="testimonios">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__eyebrow">Testimonios</span>
+          <h2 class="section__title">Nuestros Estudiantes Hablan</h2>
+        </div>
+        <TestimonialCarousel />
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="section cta-section" id="cta-section">
+      <div class="container">
+        <div class="cta__inner">
+          <span class="cta__crown" aria-hidden="true">♛</span>
+          <h2 class="cta__title">Tu acento cambia.<br /><em>Tu mundo también.</em></h2>
+          <p class="cta__desc">
+            Únete a más de 4,200 estudiantes que ya hablan el inglés de Oxford, la BBC y el West End.
+            Primera semana sin costo.
+          </p>
+          <div class="cta__plans">
+            <div class="plan__card">
+              <h3 class="plan__name">Plan 2 horas</h3>
+              <div class="plan__price"><span>$</span>{{ site.price('explorer') }}</div>
+              <ul class="plan__features">
+                <li>✓ 2 horas de clase</li>
+              </ul>
+              <RouterLink :to="{ name: 'register', query: { plan: 'explorer' } }" class="btn  btn--plan">Elegir 2 horas</RouterLink>
+            </div>
+            <div class="plan__card plan__card--featured">
+              <h3 class="plan__name">Plan 4 horas</h3>
+              <div class="plan__price"><span>$</span>{{ site.price('scholar') }}</div>
+              <ul class="plan__features">
+                <li>✓ 4 horas de clase</li>
+              </ul>
+              <RouterLink :to="{ name: 'register', query: { plan: 'scholar' } }" class="btn btn--primary btn--plan">Elegir 4 horas</RouterLink>
+            </div>
+          </div>
+          <p class="cta__guarantee">🔒 Garantía de 30 días. Sin compromisos anuales. Cancela cuando quieras.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__inner">
+          <div class="footer__brand">
+            <span class="footer__logo">♛ Queen <em>Elizabeth</em></span>
+            <p>
+              Academia premium de inglés británico. Metodología RP auténtica, tutores nativos del Reino
+              Unido y una comunidad global de estudiantes excelentes.
+            </p>
+            <div class="footer__social">
+              <a href="#" aria-label="Visitar nuestro perfil de Twitter">𝕏</a>
+              <a href="#" aria-label="Visitar nuestro perfil de Instagram">📷</a>
+              <a href="#" aria-label="Visitar nuestro canal de YouTube">▶</a>
+            </div>
+          </div>
+          <div class="footer__links">
+            <h4>Academia</h4>
+            <RouterLink :to="{ name: 'home', hash: '#metodologia' }">Metodología</RouterLink>
+            <RouterLink :to="{ name: 'home', hash: '#tutores' }">Tutores</RouterLink>
+            <RouterLink :to="{ name: 'home', hash: '#niveles' }">Niveles MCER</RouterLink>
+            <a href="#">Royal Badges</a>
+          </div>
+          <div class="footer__links">
+            <h4>Estudiante</h4>
+            <RouterLink :to="auth.isLoggedIn ? { name: 'dashboard' } : { name: 'login' }">Mi Dashboard</RouterLink>
+            <RouterLink :to="{ name: 'materiales' }">Materiales</RouterLink>
+            <a href="#">Agendar Tutoría</a>
+            <a href="#">Comunidad</a>
+          </div>
+          <div class="footer__links">
+            <h4>Soporte</h4>
+            <a href="#">Centro de Ayuda</a>
+            <RouterLink to="/terminos">Términos de Uso</RouterLink>
+            <RouterLink to="/privacidad">Privacidad</RouterLink>
+            <a v-if="site.whatsappUrl" :href="site.whatsappUrl" target="_blank" rel="noopener">WhatsApp</a>
+            <a v-if="site.settings.phone" :href="`tel:${site.settings.phone}`">{{ site.settings.phone }}</a>
+            <a v-if="site.settings.email" :href="`mailto:${site.settings.email}`">{{ site.settings.email }}</a>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <p>© 2026 Queen Elizabeth Academy · London · Todos los derechos reservados.</p>
+          <div class="footer__certifications">
+            <span>🎓 Cambridge Affiliate</span>
+            <span>📜 MCER Certified</span>
+            <span>🏆 BBC Partner</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SAMPLE LESSON MODAL -->
+    <div
+      v-if="showSampleLesson"
+      class="auth__overlay"
+      style="display: flex"
+      @click.self="showSampleLesson = false"
+    >
+      <div class="auth__modal" role="dialog" aria-modal="true" aria-labelledby="sampleLessonTitle" style="max-height: 90vh; overflow-y: auto">
+        <button class="auth__close" aria-label="Cerrar" @click="showSampleLesson = false">✕</button>
+        <div class="auth__panel">
+        <div class="auth__header">
+          <span class="auth__crown" aria-hidden="true">♛</span>
+          <h2 class="auth__title" id="sampleLessonTitle">Lección de Muestra</h2>
+          <p class="auth__subtitle">Nivel B1 · Received Pronunciation</p>
+        </div>
+        <div style="text-align: left; margin-top: 1rem">
+          <h3 style="margin-bottom: 0.5rem">Unit 3 — At the airport</h3>
+          <p style="opacity: 0.85; font-size: 0.95rem; line-height: 1.6">
+            <strong>Officer:</strong> Good afternoon. May I see your passport, please?<br />
+            <strong>You:</strong> Of course. Here you are.<br />
+            <strong>Officer:</strong> What's the purpose of your visit — business or leisure?<br />
+            <strong>You:</strong> Leisure. I'm here to visit some friends in London.
+          </p>
+          <div style="margin: 1rem 0; padding: 0.9rem; border-radius: 10px; background: var(--ivory-dark)">
+            <strong style="color: var(--navy)">🎙️ RP en foco:</strong>
+            <span style="font-size: 0.9rem; color: var(--text-mid)">
+              Notá la "r" no rótica en <em>purpose</em> y <em>here</em>, y el uso de <em>lift</em> en vez de
+              <em>elevator</em> más adelante en la lección completa.
+            </span>
+          </div>
+          <p style="font-size: 0.85rem; opacity: 0.7">
+            Esta es una muestra corta. Las lecciones completas incluyen audio nativo, ejercicios y
+            corrección de pronunciación con tu tutor.
+          </p>
+        </div>
+        <RouterLink
+          :to="auth.isLoggedIn ? { name: 'dashboard' } : { name: 'register' }"
+          class="btn btn--primary auth__submit"
+          @click="showSampleLesson = false"
+        >
+          Empezar Gratis
+        </RouterLink>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
